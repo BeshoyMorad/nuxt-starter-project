@@ -3,8 +3,16 @@ allowBuilds:
   msw: true
   vue-demi: true
 
+minimumReleaseAgeExclude:
+  - '@intlify/core-base@11.4.28'
+  - '@intlify/devtools-types@11.4.28'
+  - '@intlify/message-compiler@11.4.28'
+  - '@intlify/shared@11.4.28'
+  - tar@8.1.7
+
 overrides:
-  '@intlify/shared': 11.4.13
-  '@intlify/core-base': 11.4.13
-  '@intlify/message-compiler': 11.4.13
-  '@intlify/devtools-types': 11.4.13
+  '@intlify/shared': 11.4.28
+  '@intlify/core-base': 11.4.28
+  '@intlify/message-compiler': 11.4.28
+  '@intlify/devtools-types': 11.4.28
+  tar: ^8.1.7

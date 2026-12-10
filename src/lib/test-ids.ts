@@ -42,5 +42,3 @@ export const TEST_IDS = {
     guidelinesCard: 'charts-guidelines-card',
   },
 } as const;
-
-

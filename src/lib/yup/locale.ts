@@ -2,7 +2,6 @@ import { setLocale } from 'yup';
 import { yupFieldPath, yupParamText, type YupMessageParams } from '@/lib/yup/translate';
 import { t } from '@/lib/yup/i18n';
 
-
 const yupLocale = {
   mixed: {
     default: (params: YupMessageParams) => t('yup.mixed.default', { path: yupFieldPath(params) }),

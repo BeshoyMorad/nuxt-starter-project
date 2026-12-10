@@ -7,4 +7,3 @@ export const documentationPaths = {
   localization: 'localization',
   charts: 'Charts',
 };
-

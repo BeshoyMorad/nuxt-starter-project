@@ -18,27 +18,30 @@
     inheritAttrs: false,
   });
 
-  const props = withDefaults(defineProps<InfiniteScrollSelectProps<IsMultiple, Option, Value, OptionValue>>(), {
-    paginationType: 'offset',
-    limit: 10,
-    initialFilters: undefined,
-    query: undefined,
-    disabled: false,
-    multiple: undefined,
-    size: 'default',
-    optionLabel: 'name',
-    optionValue: (data: Option) => data.id as Value,
-    placeholder: undefined,
-    showClear: true,
-    searchable: false,
-    initialOptions: () => [],
-    maxSelectedLabels: 4,
-    excludeValues: () => [],
-    name: undefined,
-    label: undefined,
-    description: undefined,
-    containerClass: '',
-  });
+  const props = withDefaults(
+    defineProps<InfiniteScrollSelectProps<IsMultiple, Option, Value, OptionValue>>(),
+    {
+      paginationType: 'offset',
+      limit: 10,
+      initialFilters: undefined,
+      query: undefined,
+      disabled: false,
+      multiple: undefined,
+      size: 'default',
+      optionLabel: 'name',
+      optionValue: (data: Option) => data.id as Value,
+      placeholder: undefined,
+      showClear: true,
+      searchable: false,
+      initialOptions: () => [],
+      maxSelectedLabels: 4,
+      excludeValues: () => [],
+      name: undefined,
+      label: undefined,
+      description: undefined,
+      containerClass: '',
+    }
+  );
 
   const modelValue = defineModel<IsMultiple extends true ? Value[] : Value>();
 

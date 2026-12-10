@@ -1,6 +1,6 @@
 <script setup lang="ts">
   /* eslint-disable max-lines */
-  import { validateFile, useObjectUrls} from '@/components/form/shared';
+  import { validateFile, useObjectUrls } from '@/components/form/shared';
   import type { MediaValue } from '@/types/media';
   import { cn } from '@/utils';
   import { error } from '@/utils/toast';

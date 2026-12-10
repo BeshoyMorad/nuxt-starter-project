@@ -10,9 +10,10 @@ Nuxt 4 (SSR, `srcDir: src/`), Vue 3.5, TypeScript, Tailwind CSS v4 with reka-ui 
 
 - Dev: `pnpm dev` · Build: `pnpm build` · Typecheck: `pnpm type-check` · Lint: `pnpm lint` (`pnpm lint:fix`) · Format: `pnpm format`
 - Unit: `pnpm test:unit --run <file>` · Locale aggregators and types: `pnpm locales:types` (runs inside `type-check`)
-- Everything at once: `pnpm verify`. Run it only when asked.
+- `pnpm verify`: format check, lint, type-check, build, dependency audit and trivy scan, all read-only. `--fix` formats and fixes lint first, `--fast` skips build, audit and scan. Also `pnpm audit:deps`, `pnpm scan`.
 - Known: `useMultiStepForm.spec.ts` and `StarterDashboard.spec.ts` fail with `defineStore is not defined` because plain Vitest has no Nuxt auto-imports. Judge a change by the specs that can load.
 - Verify a change with lint on the changed files, typecheck, and the relevant spec only. Never run the full suite unless asked. `pnpm test:unit` alone starts watch mode and hangs, so always pass `--run`.
+- **Done means verified.** Before you report a task finished, run `pnpm verify` once and report each step's result (passed, failed, skipped). Fix failures your change caused; report pre-existing ones instead of fixing them. A skipped step (offline, no trivy) is not a pass: say so.
 
 ## Architecture
 
@@ -70,6 +71,7 @@ Detailed rules live in `.claude/rules/`. Claude Code and Cursor (through the stu
 ## Automated checks
 
 - Hooks in `.claude/hooks/` (wired for Claude Code in `.claude/settings.json`, Gemini CLI in `.gemini/settings.json`, Codex in `.codex/hooks.json`, Cursor in `.cursor/hooks.json`): after each edit they run Prettier, RTL / convention / en-ar locale-parity checks, and ESLint on the file. Before edits they block lockfiles, `.env`, `*.generated.ts`, and build output. Before shell commands they block `vitest` without `--run`, force push, `--no-verify`, and `git reset --hard`. Fix what they report before moving on.
+- Git hooks (husky, `.husky/`): `pre-commit` runs lint-staged, type-check and a trivy secret scan; `pre-push` runs `pnpm verify` and the unit tests. Never bypass them (`--no-verify`, `HUSKY=0`): fix what they report.
 - No hooks in your tool? After editing, run `.claude/hooks/post-edit.sh <file>...` yourself and fix what it prints.
 
 ## Skills and subagents
